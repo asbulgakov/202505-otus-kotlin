@@ -1,21 +1,25 @@
 plugins {
-    kotlin("jvm") version "2.0.20"
+    alias(libs.plugins.kotlin.jvm) apply false
+    alias(libs.plugins.kotlin.multiplatform) apply false
 }
 
 group = "ru.bulgakov"
 version = "1.0-SNAPSHOT"
 
-repositories {
-    mavenCentral()
+allprojects {
+    repositories {
+        mavenCentral()
+    }
 }
 
-dependencies {
-    testImplementation(kotlin("test"))
+subprojects {
+    group = rootProject.group
+    version = rootProject.version
 }
 
-tasks.test {
-    useJUnitPlatform()
-}
-kotlin {
-    jvmToolchain(21)
+tasks {
+    register("check" ) {
+        group = "verification"
+        dependsOn(gradle.includedBuild("ok-marketplace-be").task(":check"))
+    }
 }
