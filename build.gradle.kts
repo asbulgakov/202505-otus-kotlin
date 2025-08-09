@@ -1,5 +1,6 @@
 plugins {
-    kotlin("jvm") apply false
+    alias(libs.plugins.kotlin.jvm) apply false
+    alias(libs.plugins.kotlin.multiplatform) apply false
 }
 
 group = "ru.bulgakov"
@@ -14,4 +15,11 @@ allprojects {
 subprojects {
     group = rootProject.group
     version = rootProject.version
+}
+
+tasks {
+    register("check" ) {
+        group = "verification"
+        dependsOn(gradle.includedBuild("ok-marketplace-be").task(":check"))
+    }
 }
